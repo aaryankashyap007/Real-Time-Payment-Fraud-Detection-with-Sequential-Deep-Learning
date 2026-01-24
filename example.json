@@ -1,0 +1,422 @@
+[
+      {
+        "transaction_id": "txn_20240921_6e1ea86f",
+        "user_id": "user_00000000",
+        "timestamp": "2024-09-21T17:43:00Z",
+        "amount": 4069.27,
+        "merchant_id": "merch_5792",
+        "merchant_category": "education",
+        "merchant_name": "Unacademy",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.920897708748495,
+          "lon": 75.7454050343656,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "182.164.125.29",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20240921_61063657",
+        "user_id": "user_00000000",
+        "timestamp": "2024-09-21T11:59:00Z",
+        "amount": 94.17,
+        "merchant_id": "merch_0412",
+        "merchant_category": "transportation",
+        "merchant_name": "Metro Card",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.914314272975705,
+          "lon": 75.75610314564422,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "49.152.191.109",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20240916_9922c0e1",
+        "user_id": "user_00000000",
+        "timestamp": "2024-09-16T11:07:00Z",
+        "amount": 226.91,
+        "merchant_id": "merch_4745",
+        "merchant_category": "upi_transfer",
+        "merchant_name": "Vendor",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.91417729012028,
+          "lon": 75.74914815430593,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "106.86.35.104",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20240922_c21972e2",
+        "user_id": "user_00000000",
+        "timestamp": "2024-09-22T19:17:00Z",
+        "amount": 4335.18,
+        "merchant_id": "merch_5731",
+        "merchant_category": "education",
+        "merchant_name": "Coursera",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.920171667250614,
+          "lon": 75.75547612631645,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "103.232.205.29",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20240924_6e525610",
+        "user_id": "user_00000000",
+        "timestamp": "2024-09-24T10:29:00Z",
+        "amount": 111.34,
+        "merchant_id": "merch_6631",
+        "merchant_category": "transportation",
+        "merchant_name": "IRCTC",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 23.014821318256267,
+          "lon": 72.57800260727825,
+          "city": "Ahmedabad",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "117.108.198.36",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20240929_f51606c2",
+        "user_id": "user_00000000",
+        "timestamp": "2024-09-29T22:30:00Z",
+        "amount": 145.43,
+        "merchant_id": "merch_2887",
+        "merchant_category": "fast_food",
+        "merchant_name": "Burger King",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.919768956775048,
+          "lon": 75.73989910954802,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "117.19.242.73",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20240929_2f78b257",
+        "user_id": "user_00000000",
+        "timestamp": "2024-09-29T23:47:00Z",
+        "amount": 185.94,
+        "merchant_id": "merch_1898",
+        "merchant_category": "fast_food",
+        "merchant_name": "McDonalds",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.921437919718603,
+          "lon": 75.74353959222807,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "49.230.87.167",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20240925_da5fe663",
+        "user_id": "user_00000000",
+        "timestamp": "2024-09-25T23:25:00Z",
+        "amount": 257.92,
+        "merchant_id": "merch_3429",
+        "merchant_category": "fast_food",
+        "merchant_name": "Subway",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.925460586297334,
+          "lon": 75.74197092924605,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "122.7.2.188",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20240929_24e9f48e",
+        "user_id": "user_00000000",
+        "timestamp": "2024-09-29T13:43:00Z",
+        "amount": 184.5,
+        "merchant_id": "merch_6631",
+        "merchant_category": "transportation",
+        "merchant_name": "IRCTC",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.924526490883093,
+          "lon": 75.74646352964074,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "106.45.176.34",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20240926_bca61abd",
+        "user_id": "user_00000000",
+        "timestamp": "2024-09-26T13:19:00Z",
+        "amount": 305.85,
+        "merchant_id": "merch_2770",
+        "merchant_category": "upi_transfer",
+        "merchant_name": "Shopkeeper",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.923710114029436,
+          "lon": 75.74103146584865,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "49.42.23.3",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20240928_4d9a25f4",
+        "user_id": "user_00000000",
+        "timestamp": "2024-09-28T23:18:00Z",
+        "amount": 192.26,
+        "merchant_id": "merch_4227",
+        "merchant_category": "fast_food",
+        "merchant_name": "KFC",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.914984504120202,
+          "lon": 75.75732439711213,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "103.255.132.52",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20240929_b5ff5a9c",
+        "user_id": "user_00000000",
+        "timestamp": "2024-09-29T23:42:00Z",
+        "amount": 214.51,
+        "merchant_id": "merch_1898",
+        "merchant_category": "fast_food",
+        "merchant_name": "McDonalds",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.913826567508547,
+          "lon": 75.7495401416967,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "103.223.200.20",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20240929_dda7ad5a",
+        "user_id": "user_00000000",
+        "timestamp": "2024-09-29T20:40:00Z",
+        "amount": 3955.49,
+        "merchant_id": "merch_5792",
+        "merchant_category": "education",
+        "merchant_name": "Unacademy",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.927850561037868,
+          "lon": 75.74287711529675,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "117.61.215.44",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20240924_ff06e329",
+        "user_id": "user_00000000",
+        "timestamp": "2024-09-24T18:07:00Z",
+        "amount": 1387.8,
+        "merchant_id": "merch_1962",
+        "merchant_category": "education",
+        "merchant_name": "Byjus",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.910099466125757,
+          "lon": 75.74291722937889,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "122.128.21.131",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20241006_fb7506a8",
+        "user_id": "user_00000000",
+        "timestamp": "2024-10-06T15:18:00Z",
+        "amount": 111.28,
+        "merchant_id": "merch_9569",
+        "merchant_category": "fast_food",
+        "merchant_name": "Dominos",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.921535427208866,
+          "lon": 75.74638505381503,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "182.80.223.136",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20241002_6ed68fa6",
+        "user_id": "user_00000000",
+        "timestamp": "2024-10-02T12:52:00Z",
+        "amount": 179.0,
+        "merchant_id": "merch_3429",
+        "merchant_category": "fast_food",
+        "merchant_name": "Subway",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.91847271116758,
+          "lon": 75.74541202891022,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "49.26.229.216",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20241005_d8f4eae8",
+        "user_id": "user_00000000",
+        "timestamp": "2024-10-05T19:24:00Z",
+        "amount": 100.04,
+        "merchant_id": "merch_6631",
+        "merchant_category": "transportation",
+        "merchant_name": "IRCTC",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.909570254858362,
+          "lon": 75.74469771338727,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "182.170.255.63",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20241002_21c64049",
+        "user_id": "user_00000000",
+        "timestamp": "2024-10-02T15:53:00Z",
+        "amount": 90.18,
+        "merchant_id": "merch_0412",
+        "merchant_category": "transportation",
+        "merchant_name": "Metro Card",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.90876378012073,
+          "lon": 75.75164137276813,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "122.211.95.194",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20241002_ab34395e",
+        "user_id": "user_00000000",
+        "timestamp": "2024-10-02T23:57:00Z",
+        "amount": 231.52,
+        "merchant_id": "merch_4227",
+        "merchant_category": "fast_food",
+        "merchant_name": "KFC",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.924251312638503,
+          "lon": 75.74639218074468,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "117.127.219.184",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      },
+      {
+        "transaction_id": "txn_20241004_7236c597",
+        "user_id": "user_00000000",
+        "timestamp": "2024-10-04T13:50:00Z",
+        "amount": 194.02,
+        "merchant_id": "merch_9569",
+        "merchant_category": "fast_food",
+        "merchant_name": "Dominos",
+        "card_last_4": "8109",
+        "location": {
+          "lat": 26.92838834808664,
+          "lon": 75.7432530303135,
+          "city": "Jaipur",
+          "country": "IN"
+        },
+        "device_id": "dev_web_e2ec2a22",
+        "ip_address": "122.212.208.10",
+        "is_online": true,
+        "currency": "INR",
+        "fraud": false
+      }
+]

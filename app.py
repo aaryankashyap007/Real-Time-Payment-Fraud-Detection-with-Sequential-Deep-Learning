@@ -12,7 +12,6 @@ import os
 # --- PAGE CONFIGURATION ---
 st.set_page_config(
     page_title="FinGuard AI | Fraud Detection",
-    page_icon="",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -20,41 +19,12 @@ st.set_page_config(
 # --- CSS FOR UI POLISH ---
 st.markdown("""
     <style>
-    .main {
-        background-color: #f8f9fa;
-    }
-    .stButton>button {
-        width: 100%;
-        background-color: #4CAF50;
-        color: white;
-        border-radius: 8px;
-        height: 50px;
-        font-weight: bold;
-    }
-    .stButton>button:hover {
-        background-color: #45a049;
-    }
-    .metric-card {
-        background-color: white;
-        padding: 20px;
-        border-radius: 10px;
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        text-align: center;
-    }
-    .fraud-alert {
-        padding: 20px;
-        background-color: #ffebee;
-        color: #c62828;
-        border-left: 5px solid #c62828;
-        border-radius: 5px;
-    }
-    .safe-alert {
-        padding: 20px;
-        background-color: #e8f5e9;
-        color: #2e7d32;
-        border-left: 5px solid #2e7d32;
-        border-radius: 5px;
-    }
+    .main { background-color: #f8f9fa; }
+    .stButton>button { width: 100%; background-color: #4CAF50; color: white; border-radius: 8px; height: 50px; font-weight: bold; }
+    .stButton>button:hover { background-color: #45a049; }
+    .fraud-alert { padding: 20px; background-color: #ffebee; color: #c62828; border-left: 5px solid #c62828; border-radius: 5px; }
+    .safe-alert { padding: 20px; background-color: #e8f5e9; color: #2e7d32; border-left: 5px solid #2e7d32; border-radius: 5px; }
+    .review-alert { padding:20px; background-color:#fff3e0; color:#e65100; border-left:5px solid #e65100; border-radius:5px; }
     </style>
 """, unsafe_allow_html=True)
 
@@ -64,8 +34,9 @@ PREPROCESSOR_PATH = 'output/preprocessor.pkl'
 DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
 # ==========================================
-# 1. MODEL DEFINITIONS (Must match training)
+# 1. MODEL & PREPROCESSOR DEFINITIONS
 # ==========================================
+
 class Attention(nn.Module):
     def __init__(self, hidden_size):
         super(Attention, self).__init__()
@@ -136,10 +107,13 @@ class FraudPreprocessor:
             cat_ids[i] = self.category_vocab.get(txn['merchant_category'], self.category_vocab['<UNK>'])
             dev_ids[i] = self.device_vocab.get(txn.get('device_id'), self.device_vocab['<UNK>'])
 
-            dt = datetime.fromisoformat(txn['timestamp'].replace('Z', ''))
+            # Clean timestamp for parsing
+            ts_str = txn['timestamp'].replace('Z', '')
+            dt = datetime.fromisoformat(ts_str)
+            
             raw_nums.append([
                 txn['amount'], dt.hour, dt.weekday(),
-                txn['location']['lat'], txn['location']['lon'], float(txn['is_online'])
+                txn['location']['lat'], txn['location']['lon'], float(txn.get('is_online', True))
             ])
             mask[i] = 1.0
 
@@ -156,11 +130,11 @@ class FraudPreprocessor:
         }
 
 # ==========================================
-# 2. APP LOGIC
+# 2. CORE UTILITIES
 # ==========================================
+
 @st.cache_resource
 def load_engine():
-    """Load model and preprocessor once"""
     if not os.path.exists(MODEL_PATH) or not os.path.exists(PREPROCESSOR_PATH):
         st.error(f"Missing model files! Please check paths: {MODEL_PATH}")
         return None, None
@@ -182,67 +156,62 @@ def load_engine():
     model = BiLSTM_FraudDetector(config, vocab_sizes).to(DEVICE)
     model.load_state_dict(torch.load(MODEL_PATH, map_location=DEVICE))
     model.eval()
-
     return model, preprocessor
 
-def get_mock_history():
-    """Generate safe user history (Mumbai context)"""
-    history = []
-    base_time = datetime.now() - timedelta(days=20)
-    for i in range(20):
-        history.append({
-            'transaction_id': f'hist_{i}',
-            'timestamp': (base_time + timedelta(days=i)).isoformat() + 'Z',
-            'amount': np.random.uniform(50, 1500),
-            'merchant_id': 'merch_swiggy',
-            'merchant_category': 'restaurant',
-            'merchant_name': 'Swiggy',
-            'location': {'lat': 19.0760, 'lon': 72.8777, 'city': 'Mumbai', 'country': 'IN'},
-            'device_id': 'dev_android_safe',
-            'is_online': True
-        })
-    return history
+def load_history_from_json(uploaded_file):
+    try:
+        data = json.load(uploaded_file)
+        if isinstance(data, list):
+            return data
+        st.warning("JSON format incorrect: Expected a list of transaction objects.")
+        return []
+    except Exception as e:
+        st.error(f"Error reading JSON: {e}")
+        return []
 
 # ==========================================
-# 3. UI LAYOUT
+# 3. UI LAYOUT & MAIN LOGIC
 # ==========================================
+
 def main():
     model, preprocessor = load_engine()
+    if not model: return
 
-    if not model:
-        return
+    # --- SIDEBAR: DATA INPUT ---
+    st.sidebar.title("Data Configuration")
+    st.sidebar.markdown("Upload historical transaction data to provide context for the Bi-LSTM model.")
+    
+    uploaded_history = st.sidebar.file_uploader("Upload Transaction History (JSON)", type=["json"])
+    
+    if uploaded_history:
+        history = load_history_from_json(uploaded_history)
+        st.sidebar.success(f"Successfully loaded {len(history)} past transactions.")
+    else:
+        st.sidebar.info("No history uploaded. Analyzing as a 'Cold Start' transaction.")
+        history = []
 
-    # --- SIDEBAR ---
-    st.sidebar.title("🛠️ Developer Tools")
-    st.sidebar.info("This dashboard simulates a real-time payment gateway environment.")
     st.sidebar.markdown("---")
-    st.sidebar.subheader("User Profile")
-    user_status = st.sidebar.radio("Active User Type:", ["Safe User (Mumbai)", "New User (Cold Start)"])
+    st.sidebar.write("### Model Metadata")
+    st.sidebar.code(f"Device: {DEVICE}\nSeq Len: 20\nFeatures: 6")
 
-    history = get_mock_history() if user_status == "Safe User (Mumbai)" else []
-
-    # --- MAIN CONTENT ---
-    st.title("🛡️ FinGuard AI | Payment Risk Engine")
-    st.markdown("Enter transaction details below to evaluate fraud risk in **real-time**.")
+    # --- MAIN PANEL ---
+    st.title("FinGuard AI | Payment Risk Engine")
+    st.markdown("This engine uses a **Bi-Directional LSTM with Attention** to analyze temporal patterns in user behavior.")
 
     col1, col2 = st.columns([1, 1.5], gap="large")
 
-    # --- INPUT FORM ---
     with col1:
-        st.subheader("Transaction Details")
-
+        st.subheader("Current Transaction")
         with st.form("transaction_form"):
-            merchant_name = st.text_input("Merchant Name", value="Zomato")
-            amount = st.number_input("Amount (INR)", min_value=1.0, value=450.0, step=10.0)
+            merchant_name = st.text_input("Merchant Name", value="Amazon")
+            amount = st.number_input("Amount (INR)", min_value=1.0, value=1200.0)
 
             c1, c2 = st.columns(2)
-            category = c1.selectbox("Category", ["restaurant", "electronics", "grocery", "travel", "gas_station"])
+            category = c1.selectbox("Category", ["electronics", "restaurant", "grocery", "travel", "gas_station"])
             device_type = c2.selectbox("Device", ["Android", "iOS", "Web", "Unknown"])
 
-            st.markdown("### 📍 Location")
             city = st.selectbox("City", ["Mumbai", "Delhi", "Bangalore", "New York", "London", "Dubai"])
 
-            # Map cities to lat/long
             loc_map = {
                 "Mumbai": (19.0760, 72.8777, "IN"),
                 "Delhi": (28.7041, 77.1025, "IN"),
@@ -252,12 +221,10 @@ def main():
                 "Dubai": (25.2048, 55.2708, "AE")
             }
 
-            submitted = st.form_submit_button("Analyze Risk 🚀")
+            submitted = st.form_submit_button("Analyze Risk")
 
-    # --- RESULTS PANEL ---
     with col2:
         if submitted:
-            # Prepare Input
             lat, lon, country = loc_map[city]
             current_txn = {
                 'transaction_id': f'txn_{datetime.now().strftime("%Y%m%d%H%M%S")}',
@@ -271,7 +238,7 @@ def main():
                 'is_online': True
             }
 
-            # Run Inference
+            # Inference
             start_t = datetime.now()
             inputs = preprocessor.transform_sequence(history, current_txn)
 
@@ -284,73 +251,34 @@ def main():
 
             latency = (datetime.now() - start_t).total_seconds() * 1000
 
-            # --- DISPLAY RESULTS ---
+            # Result Display
             st.subheader("Risk Analysis Result")
-
-            # Gauge & Decision
+            
             if prob > 0.8:
-                risk_level = "CRITICAL"
-                color = "red"
-                st.markdown(f"""
-                <div class="fraud-alert">
-                    <h2>🚫 BLOCK TRANSACTION</h2>
-                    <p>High confidence fraud detected. Immediate block applied.</p>
-                </div>
-                """, unsafe_allow_html=True)
+                st.markdown('<div class="fraud-alert"><h2>BLOCK</h2>High fraud confidence.</div>', unsafe_allow_html=True)
             elif prob > 0.5:
-                risk_level = "HIGH"
-                color = "orange"
-                st.markdown(f"""
-                <div style="padding:20px; background-color:#fff3e0; color:#e65100; border-left:5px solid #e65100; border-radius:5px;">
-                    <h2>⚠️ MANUAL REVIEW</h2>
-                    <p>Suspicious activity detected. Verification required.</p>
-                </div>
-                """, unsafe_allow_html=True)
+                st.markdown('<div class="review-alert"><h2>REVIEW</h2>Suspicious pattern detected.</div>', unsafe_allow_html=True)
             else:
-                risk_level = "LOW"
-                color = "green"
-                st.markdown(f"""
-                <div class="safe-alert">
-                    <h2>✅ APPROVE</h2>
-                    <p>Transaction looks safe. Proceeding to settlement.</p>
-                </div>
-                """, unsafe_allow_html=True)
+                st.markdown('<div class="safe-alert"><h2>APPROVE</h2>Transaction looks legitimate.</div>', unsafe_allow_html=True)
 
-            # Metrics Row
             st.markdown("<br>", unsafe_allow_html=True)
             m1, m2, m3 = st.columns(3)
-            m1.metric("Fraud Probability", f"{prob:.2%}", delta_color="inverse")
+            m1.metric("Fraud Probability", f"{prob:.2%}")
             m2.metric("Inference Latency", f"{int(latency)} ms")
-            m3.metric("Risk Level", risk_level)
+            m3.metric("Sequence Length", f"{min(len(history)+1, 20)}")
 
-            # Explanation Logic
-            st.markdown("### 🧠 Why this decision?")
-            reasons = []
+            st.markdown("### Logic Explanation")
+            if not history:
+                st.info("Cold Start: System is evaluating this transaction without historical context.")
+            else:
+                avg_hist = np.mean([t['amount'] for t in history])
+                if amount > avg_hist * 3:
+                    st.warning(f"Amount is significantly higher than historical average of ₹{avg_hist:.2f}.")
+                else:
+                    st.success("Transaction amount is within the typical range for this user.")
 
-            # 1. Amount Check
-            hist_amts = [t['amount'] for t in history]
-            if hist_amts:
-                avg_amt = np.mean(hist_amts)
-                if amount > avg_amt * 5:
-                    reasons.append(f"Amount (₹{amount}) is **{amount/avg_amt:.1f}x** higher than user average (₹{avg_amt:.0f}).")
-
-            # 2. Location Check
-            if history:
-                home_city = history[0]['location']['city']
-                if city != home_city:
-                    reasons.append(f"Unusual location: **{city}** (User usually in {home_city}).")
-
-            if prob > 0.5 and not reasons:
-                reasons.append("Complex behavioral pattern detected by Bi-LSTM model.")
-            elif prob < 0.5 and not reasons:
-                reasons.append("Transaction aligns with past user behavior.")
-
-            for r in reasons:
-                st.info(r)
-
-            # Debug Data
-            with st.expander("View Raw JSON Output"):
-                st.json(current_txn)
+            with st.expander("View Input Sequence (JSON)"):
+                st.json(history[-5:] + [current_txn])
 
 if __name__ == "__main__":
     main()
